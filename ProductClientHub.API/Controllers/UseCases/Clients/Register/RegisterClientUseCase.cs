@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc.Filters;
+﻿using ProductClientHub.API.Controllers.UseCases.Clients.SharedValidator;
 using ProductClientHub.API.Entities;
 using ProductClientHub.API.Infrastructure;
 using ProductClientHub.Communication.Requests;
@@ -9,7 +9,7 @@ namespace ProductClientHub.API.Controllers.UseCases.Clients.Register
 {
     public class RegisterClientUseCase
     {
-        public ResponseClientJson Execute(RequestClientJson request)
+        public ResponseShortClientJson Execute(RequestClientJson request)
         {
             Validate(request);
 
@@ -24,7 +24,7 @@ namespace ProductClientHub.API.Controllers.UseCases.Clients.Register
             dbContext.Clients.Add(entity);
 
             dbContext.SaveChanges();
-            return new ResponseClientJson
+            return new ResponseShortClientJson
             {
                 Id = entity.Id,
                 Name = entity.Name,
@@ -33,7 +33,7 @@ namespace ProductClientHub.API.Controllers.UseCases.Clients.Register
 
         private void Validate(RequestClientJson request)
         {
-            var validator = new RegisterClientValidator();
+            var validator = new RequestClientValidator();
 
             var result = validator.Validate(request);
 

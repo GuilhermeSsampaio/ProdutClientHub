@@ -1,11 +1,11 @@
 ﻿using FluentValidation;
 using ProductClientHub.Communication.Requests;
 
-namespace ProductClientHub.API.Controllers.UseCases.Clients.Register
+namespace ProductClientHub.API.Controllers.UseCases.Clients.SharedValidator
 {
-    public class RegisterClientValidator : AbstractValidator<RequestClientJson>
+    public class RequestClientValidator : AbstractValidator<RequestClientJson>
     {
-        public RegisterClientValidator()
+        public RequestClientValidator()
         {
             RuleFor(client => client.Name).NotEmpty().WithMessage("O nome do cliente é obrigatório.");
             RuleFor(client => client.Email).EmailAddress().WithMessage("E-mail inválido.");
